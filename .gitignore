@@ -1,0 +1,11 @@
+*
+!*.*
+!LICENSE
+
+*.db
+
+**/.DS_Store
+
+*.exe
+
+scratch/**
