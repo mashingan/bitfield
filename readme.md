@@ -43,11 +43,19 @@ Using above roles, we can use `Bitfield` as below
 package main
 
 import (
-	"iter"
 	"log"
 
 	"github.com/mashingan/bitfield"
 )
+
+/*
+   1. Bit 1: Identify whether the user is superadmin
+   2. Bit 2: Identify whether the user is admin
+   3. Bit 3: Identify whether the user is user
+   4. Bit 4: Read permission
+   5. Bit 5: Write permission
+   6. Bit 6: Delete permission
+*/
 
 type RoleAcc byte
 
@@ -61,16 +69,10 @@ const (
 	raDelete
 )
 
-func (RoleAcc) Enums() iter.Seq[RoleAcc] {
-	return func(yield func(RoleAcc) bool) {
-		for _, ra := range []RoleAcc{
-			raSuperAdmin, raAdmin, raUser,
-			raRead, raWrite, raDelete,
-		} {
-			if !yield(ra) {
-				return
-			}
-		}
+func (RoleAcc) Enums() []RoleAcc {
+	return []RoleAcc{
+		raSuperAdmin, raAdmin, raUser,
+		raRead, raWrite, raDelete,
 	}
 }
 

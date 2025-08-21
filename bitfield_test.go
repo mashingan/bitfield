@@ -1,7 +1,6 @@
 package bitfield
 
 import (
-	"iter"
 	"testing"
 )
 
@@ -16,16 +15,10 @@ const (
 	raDelete
 )
 
-func (roleAcc) Enums() iter.Seq[roleAcc] {
-	return func(yield func(roleAcc) bool) {
-		for _, ra := range []roleAcc{
-			raSuperAdmin, raAdmin, raUser,
-			raRead, raWrite, raDelete,
-		} {
-			if !yield(ra) {
-				return
-			}
-		}
+func (roleAcc) Enums() []roleAcc {
+	return []roleAcc{
+		raSuperAdmin, raAdmin, raUser,
+		raRead, raWrite, raDelete,
 	}
 }
 

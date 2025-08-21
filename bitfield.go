@@ -1,14 +1,12 @@
 package bitfield
 
 import (
-	"iter"
-
 	"golang.org/x/exp/constraints"
 )
 
 type Enumerator[E any] interface {
 	constraints.Unsigned
-	Enums() iter.Seq[E]
+	Enums() []E
 }
 
 type Bitfield[E Enumerator[E]] struct {
@@ -36,7 +34,7 @@ func (b Bitfield[E]) Has(e E) bool {
 func (b Bitfield[E]) Sets() []E {
 	var e E
 	res := []E{}
-	for el := range e.Enums() {
+	for _, el := range e.Enums() {
 		if b.Has(el) {
 			res = append(res, el)
 		}
