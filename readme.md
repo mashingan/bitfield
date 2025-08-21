@@ -11,6 +11,50 @@ efficiency and performance.
 Our current bitfield is each limited to 32 fields that should be
 usable in most cases.
 
+# How to use
+
+In order to be convertible between value and sets, we need to
+have our enum implements the interface `Enumerator` which simply
+returning the possible values of our enums.
+
+For example we have enum as below:
+
+```go
+type myenum int
+const (
+    field1 myenum = iota
+    field2
+    field3
+    field4
+)
+
+func (myenum) Enums() []myenum {
+    return []myenum{field1, field2, field3, field4}
+}
+```
+
+Note: we can also to have `myenum` to implement `fmt.Stringer`
+
+With above defined, we can use it as
+
+```go
+bits := bitfield.New[myenum]() // in this case we set all fields 0
+if bits.Value() != 0 { panic(bits.Value()) }
+bits = bitfield.New[myenum](field1, field4)
+if bits.Value() != 9 { panic(bits.Value()) }
+if bits.Has(field2) { panic("expected to don't have field2") }
+if !bits.Has(field1) { panic("expected to have field1") }
+```
+
+Our `bitfield` package is simple and only has several exported API viz:
+
+1. `New[Enumerator[E]](e ...E) Bitfield[E]` to initiate `Bitfield` object.
+2. `Bitfield.Has[E](e ...E) bool` to test whether `e` is/are set in `Bitfield` object.
+3. `Bitfield.Include[E](e ...E)` to set our bit field.
+4. `Bitfield.Exclude[E](e ...E)` to clear out bit field.
+5. `Bitfield.Value() uint32` to get its integer representation.
+6. `From[Enumerator[E]](uint) Bitfield[E]` to convert our value to `Bitfield` object.
+
 # Install
 
 Simply
