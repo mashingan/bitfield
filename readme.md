@@ -173,6 +173,84 @@ func main() {
 }
 ```
 
+This is another example of illustrating unix file permission
+
+```go
+package main
+
+import (
+	"fmt"
+
+	"github.com/mashingan/bitfield"
+)
+
+type unixperm uint16
+
+func (unixperm) Enums() []unixperm {
+	return []unixperm{
+		guestExec,
+		guestWrite,
+		guestRead,
+		userExec,
+		userWrite,
+		userRead,
+		rootExec,
+		rootWrite,
+		rootRead,
+	}
+}
+
+var unixpermap = map[unixperm]string{
+	guestExec:  "guestExec",
+	guestWrite: "guestWrite",
+	guestRead:  "guestRead",
+	userExec:   "userExec",
+	userWrite:  "userWrite",
+	userRead:   "userRead",
+	rootExec:   "rootExec",
+	rootWrite:  "rootWrite",
+	rootRead:   "rootRead",
+}
+
+func (u unixperm) String() string {
+	return unixpermap[u]
+}
+
+const (
+	guestExec unixperm = iota
+	guestWrite
+	guestRead
+	userExec
+	userWrite
+	userRead
+	rootExec
+	rootWrite
+	rootRead
+)
+
+func main() {
+	bf := bitfield.From[unixperm](0o644)
+	fmt.Println("sets:", bf.Sets())
+}
+
+```
+
+As we can see, the permission set for user is octal 644 means
+
+
+    6 = 4 + 2 + 0 (root)
+    4 = 4 + 0 + 0 (user)
+    4 = 4 + 0 + 0 (guest)
+
+So above we can say that, root can read and write, owner (user) can read, and guest (other user)
+can read only too.  
+If we run this example, it will print:
+
+```bash
+sets: [guestRead userRead rootWrite rootRead]
+```
+which is match our permission description.
+
 # License
 
 MIT
