@@ -38,7 +38,7 @@ func (r roleAcc) String() string {
 var roles = []roleAcc{raSuperAdmin, raWrite, raRead, raDelete}
 
 func TestBitfield(t *testing.T) {
-	u := New[roleAcc](roles...)
+	u := New(roles...)
 	for _, role := range roles {
 		if !u.Has(role) {
 			t.Error("expected to have role:", role)

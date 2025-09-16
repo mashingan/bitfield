@@ -9,26 +9,23 @@ type Enumerator[E any] interface {
 	Enums() []E
 }
 
-type Bitfield[E Enumerator[E]] struct {
-	value uint32
-}
+type Bitfield[E Enumerator[E]] uint32
 
 func New[E Enumerator[E]](els ...E) Bitfield[E] {
-	var b Bitfield[E]
+	var b uint32
 	for _, el := range els {
-		b.value |= (1 << uint(el))
+		b |= (1 << uint(el))
 	}
-	return b
+	return Bitfield[E](b)
 }
 
 func From[E Enumerator[E]](v uint32) Bitfield[E] {
 	b := New[E]()
-	b.value = v
 	return b
 }
 
 func (b Bitfield[E]) Has(e E) bool {
-	return (b.value & (1 << uint(e))) != 0
+	return (b & (1 << uint(e))) != 0
 }
 
 func (b Bitfield[E]) Sets() []E {
@@ -45,16 +42,16 @@ func (b Bitfield[E]) Sets() []E {
 
 func (b *Bitfield[E]) Include(els ...E) {
 	for _, el := range els {
-		b.value |= (1 << uint(el))
+		(*b) |= (1 << uint(el))
 	}
 }
 
 func (b *Bitfield[E]) Exclude(els ...E) {
 	for _, el := range els {
-		b.value &^= (1 << el)
+		(*b) &^= (1 << el)
 	}
 }
 
 func (b Bitfield[E]) Value() uint32 {
-	return b.value
+	return uint32(b)
 }
