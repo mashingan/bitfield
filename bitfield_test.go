@@ -59,4 +59,9 @@ func TestBitfield(t *testing.T) {
 	if u.Value() != 28 {
 		t.Error("expected to have value 28, got:", u.Value())
 	}
+
+	u = From[roleAcc](3)
+	if len(u.Sets()) != 2 || (!u.Has(raSuperAdmin) && !u.Has(raAdmin)) {
+		t.Error("expected to have [super_admin admin] sets, got:", u.Sets())
+	}
 }

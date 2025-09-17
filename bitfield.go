@@ -20,7 +20,7 @@ func New[E Enumerator[E]](els ...E) Bitfield[E] {
 }
 
 func From[E Enumerator[E]](v uint32) Bitfield[E] {
-	b := New[E]()
+	b := Bitfield[E](v)
 	return b
 }
 
